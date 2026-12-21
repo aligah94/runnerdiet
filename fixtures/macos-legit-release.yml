@@ -1,0 +1,27 @@
+name: Apple iOS Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  ios-build:
+    name: Build & Sign iOS App
+    runs-on: macos-14
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run Swift tests and Xcode archive
+        run: |
+          swift test
+          xcodebuild -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 16' test
+
+      - name: Upload signed archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-archive
+          path: build/MyApp.xcarchive
+          retention-days: 7

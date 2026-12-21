@@ -1,0 +1,86 @@
+name: 'RunnerDiet — CI Spend Guard & Auto-Patcher'
+author: 'RunnerDiet'
+description: 'Deterministic GitHub Actions static analyzer, 2026 dollar cost estimator, spend circuit-breaker, and unified-diff auto-patcher. Zero LLM calls.'
+branding:
+  icon: 'shield'
+  color: 'green'
+
+inputs:
+  path:
+    description: 'Workflow file or directory path(s) to scan (comma or newline separated).'
+    required: false
+    default: '.github/workflows'
+  runs-per-month:
+    description: 'Estimated workflow runs per month for cost modeling.'
+    required: false
+    default: '200'
+  avg-job-minutes:
+    description: 'Average job duration in minutes for cost modeling.'
+    required: false
+    default: '8'
+  artifact-gb:
+    description: 'Average artifact upload size per run in GB.'
+    required: false
+    default: '0.15'
+  max-monthly-spend:
+    description: 'Spend circuit-breaker limit in USD/month. Fails workflow (exit 2) if exceeded.'
+    required: false
+    default: ''
+  max-monthly-waste:
+    description: 'Avoidable waste circuit-breaker limit in USD/month. Fails workflow (exit 2) if exceeded.'
+    required: false
+    default: ''
+  fail-on:
+    description: 'Minimum finding severity that fails the check (none | low | medium | high).'
+    required: false
+    default: 'none'
+  max-retention-days:
+    description: 'Maximum allowed artifact retention-days before RD003 triggers.'
+    required: false
+    default: '14'
+  max-matrix-size:
+    description: 'Maximum allowed matrix combinations before RD005 triggers.'
+    required: false
+    default: '6'
+  max-timeout-minutes:
+    description: 'Maximum allowed job timeout-minutes before RD005 triggers.'
+    required: false
+    default: '60'
+  strict-pinning:
+    description: 'Also flag mutable tags on first-party actions/* and github/*.'
+    required: false
+    default: 'false'
+  include-diff:
+    description: 'Include collapsible unified-diff auto-patch in Markdown & PR comments.'
+    required: false
+    default: 'true'
+  comment-on-pr:
+    description: 'Post or update a sticky PR-Guard comment when running on pull_request events.'
+    required: false
+    default: 'false'
+  github-token:
+    description: 'GitHub token used to post PR comments (requires pull-requests: write).'
+    required: false
+    default: ''
+
+outputs:
+  monthly-spend:
+    description: 'Estimated total monthly GitHub Actions spend in USD.'
+  monthly-waste:
+    description: 'Estimated avoidable monthly waste in USD.'
+  projected-spend:
+    description: 'Projected monthly spend after applying RunnerDiet fixes in USD.'
+  finding-count:
+    description: 'Total number of spend and hygiene findings.'
+  high-severity-count:
+    description: 'Number of high-severity findings.'
+  circuit-breaker-tripped:
+    description: 'Whether the spend/waste circuit-breaker was tripped (true or false).'
+  report-markdown:
+    description: 'Full Markdown audit report.'
+  patch-diff:
+    description: 'Combined unified diff patch for all auto-fixable findings.'
+
+runs:
+  using: 'node20'
+  main: 'src/action.mjs'

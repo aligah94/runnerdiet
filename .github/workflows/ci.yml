@@ -1,0 +1,59 @@
+name: RunnerDiet CI & Self-Dogfood Guard
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit, Integration & Fixture Smoke Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Node.js runtime (>= 20)
+        run: node -v
+
+      - name: Run deterministic test suite
+        run: npm test
+
+      - name: Run fixture smoke checks
+        run: |
+          npm run smoke
+          npm run smoke:pr > /dev/null
+
+  runnerdiet-self-guard:
+    name: Self-Dogfood RunnerDiet (Zero Waste Gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Audit own workflows with RunnerDiet CLI
+        run: >
+          node ./bin/runnerdiet.mjs .github/workflows
+          --max-monthly-waste 0
+          --fail-on low
+
+      - name: Verify RunnerDiet GitHub Action on self
+        uses: ./
+        with:
+          path: .github/workflows
+          max-monthly-waste: '0'
+          fail-on: 'low'
+          comment-on-pr: 'false'

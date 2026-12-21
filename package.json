@@ -1,0 +1,40 @@
+{
+  "name": "runnerdiet",
+  "version": "1.0.0",
+  "description": "Deterministic GitHub Actions CI cost & hygiene static analyzer, spend circuit-breaker, and auto-patch generator. Zero LLM calls, zero runtime dependencies.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "runnerdiet": "./bin/runnerdiet.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./parser": "./src/yaml-parser.mjs",
+    "./pricing": "./src/pricing.mjs",
+    "./rules": "./src/rules.mjs",
+    "./patcher": "./src/patcher.mjs",
+    "./formatter": "./src/formatter.mjs",
+    "./analyzer": "./src/analyzer.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node ./bin/runnerdiet.mjs ./fixtures --format text",
+    "smoke:pr": "node ./bin/runnerdiet.mjs ./fixtures/vulnerable-ci.yml --format pr-comment"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "github-actions",
+    "ci-cost",
+    "finops",
+    "static-analysis",
+    "yaml",
+    "devops",
+    "pr-guard",
+    "runner-optimization",
+    "deterministic"
+  ],
+  "author": "RunnerDiet",
+  "license": "MIT"
+}
