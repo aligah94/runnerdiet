@@ -1,6 +1,6 @@
 name: 'RunnerDiet — CI Spend Guard & Auto-Patcher'
 author: 'RunnerDiet'
-description: 'Deterministic GitHub Actions static analyzer, 2026 dollar cost estimator, spend circuit-breaker, and unified-diff auto-patcher. Zero LLM calls.'
+description: 'Deterministic GitHub Actions CI spend guard, cost estimator & auto-patcher. Zero LLM calls, zero dependencies.'
 branding:
   icon: 'shield'
   color: 'green'
